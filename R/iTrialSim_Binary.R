@@ -216,11 +216,11 @@ iTrialSimData_Binary_v2 <- function(n, p0, p1, rho, prop)
 #' seed <- 123
 #'
 #' simpower <- iTrialSimPower_Binary(nsim=nsim, n=n, beta0=beta0, beta1=beta1, prop=prop,
-#' sigmab2=sigmab2, alpha=alpha, seed=seed, alternative = "greater")$simpower
+#' sigmab2=sigmab2, alpha=alpha, seed=seed, alternative = "greater", nAGQ=31)$simpower
 #' print(simpower)
 
 iTrialSimPower_Binary <- function(nsim, n, beta0, beta1, prop, sigmab2, alpha, seed,
-                           alternative="two.sided", ...)
+                           alternative="two.sided", nAGQ=31, ...)
 {
   #library(lme4)
   #library(lubridate)
@@ -266,7 +266,7 @@ iTrialSimPower_Binary <- function(nsim, n, beta0, beta1, prop, sigmab2, alpha, s
     } else     ### fit the GLMM with a random intercept
     {
       fit <- glmer(Y ~ A + (1|ID), 
-                         family = binomial, nAGQ=11, data = simdata)
+                         family = binomial, nAGQ=nAGQ, data = simdata)
       if (attr(fit, which = "theta") < 1.0e-3) ### sd of random intercept
       {
         fit <- glm(Y ~ A, family = binomial, data = simdata)
@@ -356,11 +356,11 @@ iTrialSimPower_Binary <- function(nsim, n, beta0, beta1, prop, sigmab2, alpha, s
 #' seed <- 123
 #'
 #' simpower <- iTrialSimPower_Binary_v2(nsim=nsim, n=n, p0=p0, p1=p1, rho=rho, prop=prop,
-#' alpha=alpha, seed=seed, alternative = "greater")$simpower
+#' alpha=alpha, seed=seed, alternative = "greater", nAGQ=31)$simpower
 #' print(simpower)
 
 iTrialSimPower_Binary_v2 <- function(nsim, n, p0, p1, rho, prop, alpha, seed,
-                                  alternative="two.sided", ...)
+                                  alternative="two.sided", nAGQ=31, ...)
 {
   ### determine beta and sigma2b 
   tmp <- rate2coef(p0, p1, rho)
@@ -370,5 +370,5 @@ iTrialSimPower_Binary_v2 <- function(nsim, n, p0, p1, rho, prop, alpha, seed,
   return(iTrialSimPower_Binary(nsim=nsim, n=n, beta0=beta[1], 
                               beta1=beta[2], prop=prop, 
                               sigmab2=sigma2b, alpha=alpha,
-                              seed = seed, alternative = alternative))
+                              seed = seed, alternative = alternative, nAGQ=nAGQ))
 }

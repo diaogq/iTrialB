@@ -14,6 +14,7 @@ iTrialSimPower_Binary_v2(
   alpha,
   seed,
   alternative = "two.sided",
+  nAGQ = 31,
   ...
 )
 }
@@ -67,7 +68,7 @@ alpha <- 0.05
 seed <- 123
 
 simpower <- iTrialSimPower_Binary_v2(nsim=nsim, n=n, p0=p0, p1=p1, rho=rho, prop=prop,
-alpha=alpha, seed=seed, alternative = "greater")$simpower
+alpha=alpha, seed=seed, alternative = "greater", nAGQ=31)$simpower
 print(simpower)
 }
 \seealso{
